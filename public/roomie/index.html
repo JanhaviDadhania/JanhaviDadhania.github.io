@@ -475,6 +475,45 @@
     .hero-bento { margin-top: 36px; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .hero-bento .photo-tile.span-2 { grid-column: span 2; }
 
+    /* Location map */
+    .map-wrap {
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: 4px 4px 0 #1A1613;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .map-wrap img { display: block; width: 100%; height: auto; }
+
+    .map-legend {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .map-legend li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 3px 3px 0 #1A1613;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .map-legend li.home { background: var(--butter); }
+    .map-legend .dist { color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .map-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+
+    @media (min-width: 780px) {
+      .map-legend { grid-template-columns: repeat(2, 1fr); }
+    }
+
     /* Vibe Check + About Janhavi */
     .vibe-grid {
       display: grid;
@@ -637,24 +676,28 @@
 
           <div class="hero-pills">
             <div class="stat-box">
-              <small>Monthly Rent</small>
-              <strong>₹35,000</strong>
+              <small>Monthly Flat Rent</small>
+              <strong>₹24,000</strong>
             </div>
             <div class="stat-box">
               <small>Security Deposit</small>
               <strong>₹0 (Seriously)</strong>
             </div>
             <div class="stat-box">
-              <small>Who</small>
-              <strong>Female Flatmate</strong>
+              <small>Maintenance</small>
+              <strong>₹2,500 / month</strong>
             </div>
             <div class="stat-box">
               <small>Stay Duration</small>
               <strong>4–5 Months</strong>
             </div>
+            <div class="stat-box" style="grid-column: span 2;">
+              <small>Who</small>
+              <strong>Female Flatmate</strong>
+            </div>
             <div class="stat-box wide">
               <small>House Chores &amp; Food</small>
-              <strong>We have great house help &amp; chef :)</strong>
+              <strong>You can cook yourself, hire a cook, or join in with my cook. All up to you.</strong>
             </div>
           </div>
         </div>
@@ -683,10 +726,32 @@
     </div>
   </header>
 
-  <!-- SECTION 1: FULL FLAT TOUR -->
+  <!-- SECTION 1: WHERE IT IS -->
+  <section class="pad" id="location">
+    <div class="wrap">
+      <span class="sec-kicker">01 · Where It Is</span>
+      <h2 class="sec-title">Find us on the <span class="serif-italic">map.</span></h2>
+      <p class="sec-lead">
+        Brigade Cornerstone Utopia sits on Varthur Main Road, on the Whitefield side. Here’s how it lines up with the places you probably already know.
+      </p>
+
+      <div class="map-wrap"><img src="map.jpg" alt="Map of Bangalore showing the flat near Varthur, with Whitefield, Marathahalli, Indiranagar and MG Road marked" loading="lazy" /></div>
+
+      <ul class="map-legend" id="mapLegend">
+        <li class="home"><span>📍 My place · Brigade Cornerstone Utopia</span></li>
+        <li><span>Whitefield</span><span class="dist">~3.7 km away</span></li>
+        <li><span>Marathahalli</span><span class="dist">~4.8 km away</span></li>
+        <li><span>Indiranagar</span><span class="dist">~11.8 km away</span></li>
+        <li><span>MG Road</span><span class="dist">~15.2 km away</span></li>
+      </ul>
+      <p class="map-note">Distances are straight-line, not driving time. Bangalore traffic will add to them. Map © OpenStreetMap contributors.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FULL FLAT TOUR -->
   <section class="pad" id="tour">
     <div class="wrap">
-      <span class="sec-kicker">01 · See Everything Right Here</span>
+      <span class="sec-kicker">02 · See Everything Right Here</span>
       <h2 class="sec-title">Inside the 2BHK <span class="serif-italic">(zero catfishing).</span></h2>
       <p class="sec-lead">
         Toggle between the <strong>Styled Vision</strong> (what I’m setting up right now) and the <strong>Raw Empty Space</strong> (clicked while the previous tenant was packing out).
@@ -767,7 +832,7 @@
         <span class="rare-pill strike">₹1.5L Deposit &amp; Brokerage</span>
         <span class="rare-pill strike">11-Month Lock-In</span>
         <span class="rare-pill">✓ ₹0 Deposit · 4–5 Mo Welcome</span>
-        <span class="rare-pill">✓ Wi-Fi, Maintenance, Maid &amp; Chef Sorted</span>
+        <span class="rare-pill">✓ Wi-Fi, Maid &amp; Chef Sorted</span>
       </div>
     </div>
   </section>
@@ -776,7 +841,7 @@
   <section class="pad">
     <div class="wrap vibe-grid">
       <div class="vibe-card">
-        <span class="sec-kicker">02 · Vibe Check</span>
+        <span class="sec-kicker">03 · Vibe Check</span>
         <h2 style="font-size:2rem;">You’ll love living here if…</h2>
         <ul class="vibe-list">
           <li>💻 <strong>You’re building or working remotely</strong> — startup founder, remote tech/design role, writer, or consultant.</li>
@@ -787,7 +852,7 @@
       </div>
 
       <div class="vibe-card blush">
-        <span class="sec-kicker">03 · Your Flatmate</span>
+        <span class="sec-kicker">04 · Your Flatmate</span>
         <h2 style="font-size:2rem; margin-bottom:14px;">Hey, I’m Janhavi 👋</h2>
         <p style="font-size:0.98rem; color:var(--ink); margin-bottom:14px;">
           I live in the other room and am turning this 2BHK into a warm, sunlit, inspiring home. We have great house help and a chef, and I’m managing Wi-Fi and maintenance so neither of us wastes weekends on household admin.
